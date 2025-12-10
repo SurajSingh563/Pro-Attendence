@@ -1,0 +1,226 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TURNOUT</title>
+    <link rel="stylesheet" href="page2.css">
+</head>
+<body>
+    <div class="main">
+        <div class="navbar">
+            
+            <div class="icon">
+                
+
+                <div class="menu">
+<ul>
+<li> <a href="index.html">HOME</a></li> </ul>
+<div><img src="https://www.creativefabrica.com/wp-content/uploads/2022/08/29/deer-head-silhouette-deer-logo-design-Graphics-37285515-1.jpg" alt="Logo" class ="logo" >
+</div>
+                </div>
+                <div>
+                    <button id="get-location-button" class="button" >SHOW USER LOCATION</button>
+                  <div class="below">  <p class="showDetails">User Location details:</p>
+                    <p class="fullAddress">User Address:</p>
+                    <p class="formattedAddress">User Address:</p>
+                <p id="attendanceStatus"></p>
+                </div>
+                </div>
+
+            </div>
+        </div>
+     </div>
+    <script> /*
+const showDetails = document.querySelector(".showDetails");
+const fullAddress = document.querySelector(".fullAddress");
+const formattedAddress=document.querySelector(".formattedAddress");
+let apiEndpoint = "https://api.opencagedata.com/geocode/v1/json" ;
+let apiKey = "a83f041117f24e74b2e235ba14f797f7" ;
+
+ // ✅ Your college fixed coordinates (example: Kanpur)
+        const collegeLat = 26.4499;
+        const collegeLng = 80.3319;
+
+         ✅ Function to calculate distance between two GPS points (in meters)
+        function getDistanceFromLatLonInMeters(lat1, lon1, lat2, lon2) {
+            const R = 6371e3; // Radius of Earth in meters
+            const φ1 = lat1 * Math.PI / 180;
+            const φ2 = lat2 * Math.PI / 180;
+            const Δφ = (lat2 - lat1) * Math.PI / 180;
+            const Δλ = (lon2 - lon1) * Math.PI / 180;
+
+            const a = Math.sin(Δφ / 2) ** 2 +
+                Math.cos(φ1) * Math.cos(φ2) *
+                Math.sin(Δλ / 2) ** 2;
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+
+            const distance = R * c;
+            return distance;
+        }
+
+
+
+
+
+const getUserCurrentAddress = async (latitude, longitude) => {
+ //console.log("Latitude:", latitude);
+  //          console.log("Longitude:", longitude);
+let query = `${latitude} , ${longitude}` ;
+let apiUrl = `${apiEndpoint}?key=${apiKey}&q=${query}&pretty=1`;
+try {
+    const res = await fetch(apiUrl);
+    const data = await res.json();
+  //  const { city, state, postcode, country } = data.results[0].components;
+   if (data.results.length > 0) {
+                    const components = data.results[0].components;
+                    const city = components.city || components.town || components.village || "Unknown";
+                    const state = components.state || "";
+                    const postcode = components.postcode || "";
+                    const country = components.country || "";
+
+fullAddress.textContent = `User address: ${city}, ${postcode}, ${state}, ${country}`;
+formattedAddress.textContent = `User full address: ${data.results[0].formatted}`;
+    } else{
+         fullAddress.textContent = "No address found.";
+    }
+    //fullAddress.textContent = data
+
+  catch (error) {
+    console.log(error);
+     fullAddress.textContent = "Error fetching address.";
+}
+
+};
+document.querySelector(".button").addEventListener('click' , () => {
+
+    if(navigator.geolocation){
+navigator.geolocation.getCurrentPosition(
+    (position) => {
+        const {latitude , longitude } = position.coords;
+        showDetails.textContent = `the latitude ${latitude} & longitude ${longitude} `;
+        getUserCurrentAddress(latitude , longitude);
+   
+     // Calculate distance from college
+                        const distance = getDistanceFromLatLonInMeters(latitude, longitude, collegeLat, collegeLng);
+                        console.log("Distance from college:", distance, "meters");
+
+                        // ✅ Mark attendance based on distance
+                        if (distance <= 100) { // within 100 meters radius
+                            attendanceStatus.textContent = "✅ Attendance marked: You are in the college area.";
+                            attendanceStatus.style.color = "green";
+                        } else {
+                            attendanceStatus.textContent = "❌ You are not in the college location.";
+                            attendanceStatus.style.color = "red";
+                        }
+                    },
+                    (error) => {
+                        showDetails.textContent = `Error: ${error.message}`;
+                    }
+                );
+    else {
+                showDetails.textContent = "Geolocation is not supported by this browser.";
+   
+   
+   
+   
+     
+    
+    }
+    }
+)
+
+ 
+
+    }
+
+
+     */
+    const showDetails = document.querySelector(".showDetails");
+const fullAddress = document.querySelector(".fullAddress");
+const formattedAddress=document.querySelector(".formattedAddress");
+let apiEndpoint = "https://api.opencagedata.com/geocode/v1/json" ;
+let apiKey = "a83f041117f24e74b2e235ba14f797f7" ;
+
+//  Your college fixed coordinates (example: Kanpur)
+const collegeLat = 26.4499;
+const collegeLng = 80.3319;
+
+// ✅\ Function to calculate distance between two GPS points (in meters)
+function getDistanceFromLatLonInMeters(lat1, lon1, lat2, lon2) {
+    const R = 6371e3; // Radius of Earth in meters
+    const φ1 = lat1 * Math.PI / 180;
+    const φ2 = lat2 * Math.PI / 180;
+    const Δφ = (lat2 - lat1) * Math.PI / 180;
+    const Δλ = (lon2 - lon1) * Math.PI / 180;
+
+    const a = Math.sin(Δφ / 2) ** 2 +
+        Math.cos(φ1) * Math.cos(φ2) *
+        Math.sin(Δλ / 2) ** 2;
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+
+    const distance = R * c;
+    return distance;
+}
+
+const getUserCurrentAddress = async (latitude, longitude) => {
+    let query = `${latitude} , ${longitude}` ;
+    let apiUrl = `${apiEndpoint}?key=${apiKey}&q=${query}&pretty=1`;
+    try {
+        const res = await fetch(apiUrl);
+        const data = await res.json();
+        if (data.results.length > 0) {
+            const components = data.results[0].components;
+            const city = components.city || components.town || components.village || "Unknown";
+            const state = components.state || "";
+            const postcode = components.postcode || "";
+            const country = components.country || "";
+
+            fullAddress.textContent = `User address: ${city}, ${postcode}, ${state}, ${country}`;
+            formattedAddress.textContent = `User full address: ${data.results[0].formatted}`;
+        } else {
+            fullAddress.textContent = "No address found.";
+        }
+    } catch (error) {
+        console.log(error);
+        fullAddress.textContent = "Error fetching address.";
+    }
+};
+
+document.querySelector(".button").addEventListener('click', () => {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+            (position) => {
+                const { latitude, longitude } = position.coords;
+                showDetails.textContent = `the latitude ${latitude} & longitude ${longitude} `;
+                getUserCurrentAddress(latitude, longitude);
+
+                // Calculate distance from college
+                const distance = getDistanceFromLatLonInMeters(latitude, longitude, collegeLat, collegeLng);
+                console.log("Distance from college:", distance, "meters");
+
+                //  Mark attendance based on distance
+                if (distance <= 50) { // within 100 meters radius
+                    attendanceStatus.textContent = "✅ Attendance marked: You are in the college area.";
+                    attendanceStatus.style.color = "green";
+                } else {
+                    attendanceStatus.textContent = "❌ You are not in the college location.";
+                    attendanceStatus.style.color = "red";
+                }
+            },
+            (error) => {
+                showDetails.textContent = `Error: ${error.message}`;
+            }
+        );
+    } else {
+        showDetails.textContent = "Geolocation is not supported by this browser.";
+    }
+});
+    </script>
+    
+</body>
+</html>
+
+    </script>
+</body>
+</html>

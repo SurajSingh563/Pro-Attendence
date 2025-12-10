@@ -1,0 +1,111 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+.main {
+    width: 100%;
+    background: linear-gradient(to top, rgb(209, 209, 190), rgb(67, 183, 184));
+
+    background-position: center;
+    background-size: cover;
+    height: 109vh;
+background-image: url("https://cdn.dribbble.com/userupload/45538290/file/00cee303c86088796292bd82d51a371c.png?resize=1200x673&vertical=center");
+
+
+}
+
+.navbar {
+    width: 1200px;
+    height: 75px;
+    margin: auto;
+    
+}
+
+
+.menu {
+    width: 400px;
+    float: left;
+    height: 70px;
+    
+}
+
+ul {
+    float: left;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+ul li {
+    list-style: none;
+    margin-left: 62px;
+    margin-top: 27px;
+    font-size: 20px;
+
+}
+
+ul li a {
+    text-decoration: none;
+    color: #180e0e;
+    font-family: Arial;
+    font-weight: bold;
+    transition: .4s ease-in-out;
+}
+
+ul li a:hover {
+    color: #ff7200;
+}
+
+.button {
+    width: 300px;
+    height: 70px;
+    border-radius: 10px;
+    background-image: linear-gradient(to left, rgb(209, 209, 190), rgb(218, 224, 224));
+    font-size: 25px;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    align-items: center;
+    text-align: center;
+    margin-top: 22%;
+    margin-left: 5%;
+    cursor: pointer;
+  background-color: whitesmoke;
+    transition: 0.2 ease ;
+}
+#get-location-button:hover{
+background-color: #ff7200;
+
+
+}
+
+.below {
+    width: -110px;
+    height: 150px;
+    width:80%;
+    border: rgb(45, 41, 41) solid;
+    text-align: center;
+    margin-right: 1%;
+    margin-left: 10%;
+    margin-top: 20px;
+    border-radius: 10px;
+   /* border-right: none;
+    border-left: none;
+    border-top: none;
+    border-bottom: none; */
+    font-family:Georgia, 'Times New Roman', Times, serif;
+    font-style:normal;
+    font-size: 22px;
+    letter-spacing: 2px;
+    
+color:rgb(8, 4, 0);
+    background-image: linear-gradient(to left, rgb(83, 111, 146), white, rgb(15, 46, 84));
+}
+.logo{
+width:150px;
+height:150px;
+border-radius: 50px;
+margin-top: 10%;
+margin-left: 135%;
+
+}
